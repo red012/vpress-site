@@ -139,7 +139,22 @@
   .hero-meta .mono{color:var(--cyan);font-weight:600}
 
   /* ---------- app window mock (actual compress screen: no titlebar, no size switch) ---------- */
-  .app-window{padding:0;overflow:hidden;border-radius:22px}
+  .app-window{
+    padding:0;overflow:hidden;border-radius:22px;
+    /* The mock is an opaque app window, not glass: the .glass backdrop-filter
+       fringe plus its inset top highlight each drew their own arc at the
+       corners, leaving a double line with a dark crescent between them.
+       One opaque fill (ambient hues baked in) + the border alone draw the
+       frame, so every corner is a single smooth arc. */
+    background:
+      radial-gradient(420px 300px at 108% -10%,rgba(25,200,232,.16),transparent 65%),
+      radial-gradient(420px 320px at -10% 112%,rgba(123,77,255,.18),transparent 65%),
+      linear-gradient(155deg,#232d42 0%,#151d2e 52%,#182136 100%);
+    border-color:rgba(255,255,255,.14);
+    box-shadow:0 24px 60px -18px rgba(0,0,0,.65);
+    -webkit-backdrop-filter:none;
+            backdrop-filter:none;
+  }
   .app-body{padding:34px 32px 22px;text-align:center;min-height:430px;display:flex;flex-direction:column}
   .app-lockup{justify-content:center;gap:12px}
   .app-lockup .app-mark{width:52px;flex:none}
