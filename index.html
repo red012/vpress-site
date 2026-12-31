@@ -174,10 +174,10 @@
     background:linear-gradient(90deg,var(--cyan),#a03ce8);
   }
   .status{
-    margin-top:12px;font-size:.86rem;font-weight:700;min-height:1.5em;
-    display:flex;align-items:center;gap:7px;color:#cfc8f5;
+    margin-top:12px;font-size:.88rem;line-height:1.5;font-weight:800;min-height:1.5em;
+    display:flex;align-items:center;gap:7px;color:#ddd6ff;
   }
-  .status.done{color:#5eead4}
+  .status.done{color:#7ff5e0;font-size:1.1rem}
   .menu{
     position:absolute;right:0;bottom:-14px;width:196px;
     background:rgba(255,255,255,.97);border:1px solid var(--line);
@@ -209,10 +209,10 @@
   .stage-hint{font-size:.86rem;color:var(--ink-soft)}
   .reset{
     border:0;background:none;font:inherit;font-size:.86rem;font-weight:700;
-    color:var(--violet);cursor:pointer;padding:8px 4px;min-height:36px;white-space:nowrap;flex:none;
-    opacity:.35;pointer-events:none;
+    color:var(--ink-soft);cursor:default;padding:8px 4px;min-height:36px;white-space:nowrap;flex:none;
+    opacity:.85;pointer-events:none;
   }
-  .reset.show{opacity:1;pointer-events:auto}
+  .reset.show{color:var(--violet);cursor:pointer;opacity:1;pointer-events:auto}
   .reset:hover{text-decoration:underline}
 
   .filmstrip{
@@ -240,9 +240,9 @@
     transform:rotate(-6deg);box-shadow:0 8px 16px -6px rgba(80,50,220,.6);
   }
   .step-visual{
-    height:118px;border-radius:14px;background:var(--paper);
+    height:128px;border-radius:14px;background:var(--paper);
     border:1.5px dashed var(--line);display:grid;place-items:center;
-    margin:8px 0 18px;padding:14px;
+    margin:8px 0 18px;padding:12px;
   }
   .step h3{font-size:1.08rem;font-weight:800;margin-bottom:8px}
   .step p{font-size:.93rem;color:var(--ink-soft)}
@@ -263,9 +263,9 @@
   .cursor{position:absolute;right:-12px;bottom:-14px;filter:drop-shadow(0 3px 5px rgba(27,23,56,.35))}
   .step-menu{
     background:#fff;border:1.5px solid var(--line);border-radius:11px;
-    padding:7px;width:190px;box-shadow:var(--shadow-sm);font-size:.84rem;
+    padding:6px;width:190px;box-shadow:var(--shadow-sm);font-size:.82rem;line-height:1.45;
   }
-  .step-menu div{padding:6px 9px;border-radius:7px;color:var(--ink-soft);font-weight:600}
+  .step-menu div{padding:4px 9px;border-radius:7px;color:var(--ink-soft);font-weight:600}
   .step-menu div.pick{
     background:linear-gradient(95deg,rgba(36,86,230,.13),rgba(109,40,232,.13));
     color:var(--ink);font-weight:800;display:flex;align-items:center;gap:8px;
@@ -372,7 +372,7 @@
     .wrap{padding:0 18px}
     .ver{display:none}
     .hero{padding-top:40px}
-    .file-card{width:66%}
+    .file-card{width:66%;transform-origin:0 60%}
     .stage-body{min-height:330px}
     .menu{width:178px}
     .env-list div{grid-template-columns:1fr;gap:4px}
@@ -447,7 +447,7 @@
               <span class="file-size"><span id="sizeNum">248</span><small> MB</small></span>
             </div>
             <div class="progress" id="progress"><i id="progressBar"></i></div>
-            <p class="status" id="status">このままでは、送信上限を超えています。</p>
+            <p class="status" id="status">このままでは送信上限を超えています。</p>
           </div>
 
           <div class="menu" role="group" aria-label="圧縮サイズの選択（デモ）">
@@ -625,7 +625,7 @@
   var progressBar = document.getElementById("progressBar");
   var resetBtn = document.getElementById("resetBtn");
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".menu button[data-size]"));
-  var scales = { "10": 0.58, "20": 0.7, "50": 0.84 };
+  var scales = { "10": 0.64, "20": 0.75, "50": 0.86 };
   var busy = false, raf = null;
 
   function setButtonsDisabled(disabled){
@@ -636,7 +636,7 @@
     sizeNum.textContent = target;
     progressBar.style.width = "100%";
     status.className = "status done";
-    status.textContent = "完了しました。" + target + "MBなら、そのまま送信できます。";
+    status.textContent = "完了しました。" + target + "MBで送信できます。";
     resetBtn.classList.add("show");
     busy = false;
     setButtonsDisabled(false);
@@ -690,7 +690,7 @@
     progress.style.opacity = "0";
     progressBar.style.width = "0%";
     status.className = "status";
-    status.textContent = "このままでは、送信上限を超えています。";
+    status.textContent = "このままでは送信上限を超えています。";
     resetBtn.classList.remove("show");
   });
 
