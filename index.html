@@ -6,6 +6,7 @@
 <title>VPress — 右クリックで、送れるサイズに。</title>
 <meta name="description" content="動画ファイルを右クリックするだけで、チャットアプリで送れるサイズに圧縮できるWindows 11向けツールです。">
 <meta name="theme-color" content="#f3f1fb">
+<meta name="color-scheme" content="only light">
 <link rel="canonical" href="https://red012.github.io/vpress-site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VPress">
@@ -17,6 +18,7 @@
 <meta name="twitter:description" content="動画ファイルを右クリックするだけで、チャットアプリで送れるサイズに圧縮できるWindows 11向けツールです。">
 <style>
   :root{
+    color-scheme:only light;
     --paper:#f3f1fb;
     --paper-2:#ebe7f8;
     --card:#ffffff;
@@ -34,11 +36,12 @@
     --shadow-sm:0 8px 22px -10px rgba(43,28,120,.30);
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;background:var(--paper)}
   body{
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
     background:var(--paper);
     color:var(--ink);
+    forced-color-adjust:none;
     line-height:1.75;
     font-feature-settings:"palt";
     -webkit-font-smoothing:antialiased;
@@ -80,7 +83,8 @@
   .btn-ghost:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
   .btn svg{flex:none}
 
-  .hero{position:relative;padding:64px 0 30px}
+  main{background:var(--paper)}
+  .hero{position:relative;padding:64px 0 30px;background:var(--paper)}
   .hero::before{
     content:"";position:absolute;inset:0;pointer-events:none;
     background:
@@ -223,7 +227,7 @@
     border-radius:6px;opacity:.92;
   }
 
-  section{padding:72px 0 8px}
+  section{padding:72px 0 8px;background:var(--paper)}
   .sec-head{max-width:640px;margin-bottom:36px}
   .sec-head h2{font-size:clamp(1.55rem,3vw,2.05rem);font-weight:800;line-height:1.45}
   .sec-head p{color:var(--ink-soft);margin-top:10px}
@@ -240,7 +244,7 @@
     transform:rotate(-6deg);box-shadow:0 8px 16px -6px rgba(80,50,220,.6);
   }
   .step-visual{
-    height:128px;border-radius:14px;background:var(--paper);
+    height:146px;border-radius:14px;background:var(--paper);
     border:1.5px dashed var(--line);display:grid;place-items:center;
     margin:8px 0 18px;padding:12px;
   }
@@ -265,7 +269,7 @@
     background:#fff;border:1.5px solid var(--line);border-radius:11px;
     padding:6px;width:190px;box-shadow:var(--shadow-sm);font-size:.82rem;line-height:1.45;
   }
-  .step-menu div{padding:4px 9px;border-radius:7px;color:var(--ink-soft);font-weight:600}
+  .step-menu div{padding:3px 9px;border-radius:7px;color:var(--ink-soft);font-weight:600}
   .step-menu div.pick{
     background:linear-gradient(95deg,rgba(36,86,230,.13),rgba(109,40,232,.13));
     color:var(--ink);font-weight:800;display:flex;align-items:center;gap:8px;
@@ -331,7 +335,7 @@
   .faq details[open] summary::after{transform:rotate(45deg)}
   .faq details p{padding:0 20px 18px;color:var(--ink-soft);font-size:.93rem}
 
-  .final{padding:80px 0 0}
+  .final{padding:80px 0 0;background:var(--paper)}
   .final-band{
     position:relative;overflow:hidden;text-align:center;
     background:
@@ -349,7 +353,7 @@
   .btn-light:hover{transform:translateY(-2px)}
   .final-meta{margin-top:18px;font-size:.85rem;color:#a79fe0}
 
-  footer{padding:38px 0 46px}
+  footer{padding:38px 0 46px;background:var(--paper)}
   .footer-in{
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
     border-top:1.5px solid var(--line);padding-top:24px;
@@ -378,6 +382,24 @@
     .env-list div{grid-template-columns:1fr;gap:4px}
     .hero-cta{flex-direction:column;align-items:stretch}
     .hero-cta .btn{justify-content:center}
+  }
+  /* このサイトは明るい配色固定。ダーク環境でも強制ダーク化を受け付けない */
+  @media (prefers-color-scheme:dark){
+    :root{
+      color-scheme:only light;
+      --paper:#f3f1fb;
+      --paper-2:#ebe7f8;
+      --card:#ffffff;
+      --ink:#1b1738;
+      --ink-soft:#4c4770;
+      --line:#ddd6f2;
+    }
+    html,body,main,.hero,section,.final,footer{
+      background:var(--paper) !important;
+      color:var(--ink) !important;
+    }
+    header{background:rgba(243,241,251,.86) !important}
+    h1,h2,h3{color:var(--ink)}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
